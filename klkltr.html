@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live Love Calculator ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 12px;
+    overflow-x: hidden;
+    font-family: 'Quicksand', sans-serif;
+    background:
+        radial-gradient(circle at 15% 15%, #ffe5ee 0, transparent 35%),
+        radial-gradient(circle at 85% 80%, #d6e8d5 0, transparent 35%),
+        linear-gradient(135deg, #fce3eb, #dcebdc);
+}
+
+/* BACKGROUND DECORATION */
+
+.decoration {
+    position: fixed;
+    pointer-events: none;
+    opacity: .5;
+    animation: float 7s ease-in-out infinite;
+    z-index: 0;
+}
+
+.d1 { top: 8%; left: 8%; font-size: 35px; }
+.d2 { top: 18%; right: 10%; font-size: 25px; animation-delay: 1s; }
+.d3 { bottom: 13%; left: 12%; font-size: 30px; animation-delay: 2s; }
+.d4 { bottom: 10%; right: 9%; font-size: 35px; animation-delay: 3s; }
+
+@keyframes float {
+    0%,100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* FLOATING HEARTS */
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    z-index: 0;
+    animation: rise linear forwards;
+}
+
+@keyframes rise {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+    20% { opacity: .8; }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
+        opacity: 0;
+    }
+}
+
+/* MAIN */
+
+.wrapper {
+    width: 100%;
+    max-width: 365px;
+    position: relative;
+    z-index: 2;
+}
+
+.card {
+    background: rgba(255,255,255,.76);
+    border: 2px solid rgba(255,255,255,.9);
+    border-radius: 30px;
+    padding: 25px 22px 20px;
+    box-shadow:
+        0 15px 45px rgba(105,143,113,.13),
+        0 8px 25px rgba(221,139,165,.13);
+    backdrop-filter: blur(15px);
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.header .flower {
+    font-size: 24px;
+    animation: flower 3s ease-in-out infinite;
+}
+
+@keyframes flower {
+    50% { transform: rotate(20deg) scale(1.12); }
+}
+
+.header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 29px;
+    color: #78967b;
+    margin-top: 5px;
+}
+
+.header h1 span {
+    color: #d78ca7;
+}
+
+.header p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #a9bca5;
+    margin-top: 7px;
+}
+
+/* LIVE LOVE */
+
+.love-box {
+    height: 35px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 17px;
+}
+
+.love-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: #d58da6;
+    animation: love 3s ease-in-out infinite;
+    text-shadow: 0 0 12px #f8c8d8;
+}
+
+@keyframes love {
+    0%,100% {
+        opacity: .45;
+        transform: translateY(5px);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-2px);
+    }
+}
+
+/* DISPLAY */
+
+.display {
+    background: linear-gradient(135deg,#fce9ef,#eaf2e8);
+    border: 1px solid #f4dce3;
+    border-radius: 22px;
+    padding: 18px;
+    min-height: 105px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    overflow: hidden;
+    margin-bottom: 18px;
+    box-shadow: inset 0 2px 8px rgba(180,140,150,.08);
+}
+
+.previous {
+    font-size: 12px;
+    color: #9db09b;
+    min-height: 19px;
+    overflow-wrap: anywhere;
+}
+
+.current {
+    width: 100%;
+    text-align: right;
+    color: #65876b;
+    font-size: 34px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* BUTTONS */
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 11px;
+}
+
+button {
+    border: none;
+    height: 61px;
+    border-radius: 19px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    color: #718d73;
+    background: #e8f1e5;
+    box-shadow: 0 4px 9px rgba(117,148,119,.10);
+    cursor: pointer;
+    transition: .2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.03);
+}
+
+button:active {
+    transform: scale(.92);
+}
+
+.pink {
+    background: #f9dce7;
+    color: #c47b98;
+}
+
+.green {
+    background: #d8e9d5;
+    color: #66866c;
+}
+
+.special {
+    background: #eac0ce;
+    color: #fff;
+}
+
+.equal {
+    background: linear-gradient(135deg,#d68ba7,#9dbb9b);
+    color: white;
+    box-shadow: 0 5px 12px rgba(170,132,145,.2);
+}
+
+.zero {
+    grid-column: span 2;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.footer .credit {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #8da68d;
+    font-weight: 700;
+}
+
+.footer .love {
+    font-family: 'Playfair Display',serif;
+    font-size: 12px;
+    font-style: italic;
+    color: #d28ca5;
+    margin-top: 7px;
+}
+
+@media(max-width:390px) {
+    .wrapper { max-width: 345px; }
+    .card { padding: 21px 17px 18px; }
+    button { height: 57px; }
+    .current { font-size: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- DECORATIONS -->
+<div class="decoration d1">🌷</div>
+<div class="decoration d2">♡</div>
+<div class="decoration d3">🌿</div>
+<div class="decoration d4">✨</div>
+
+<div class="wrapper">
+
+<div class="card">
+
+    <div class="header">
+        <div class="flower">🌸</div>
+        <h1>Sweet <span>Calculator</span></h1>
+        <p>SOFT • SIMPLE • LOVELY</p>
+    </div>
+
+    <div class="love-box">
+        <div class="love-text" id="loveText">
+            Live Love Laugh ♡
+        </div>
+    </div>
+
+    <!-- DISPLAY -->
+    <div class="display">
+        <div class="previous" id="previous"></div>
+        <div class="current" id="current">0</div>
+    </div>
+
+    <!-- CALCULATOR BUTTONS -->
+    <div class="buttons">
+
+        <button class="special" onclick="clearAll()">AC</button>
+        <button class="pink" onclick="deleteLast()">⌫</button>
+        <button class="pink" onclick="percent()">%</button>
+        <button class="green" onclick="chooseOperator('/')">÷</button>
+
+        <button onclick="appendNumber('7')">7</button>
+        <button onclick="appendNumber('8')">8</button>
+        <button onclick="appendNumber('9')">9</button>
+        <button class="green" onclick="chooseOperator('*')">×</button>
+
+        <button onclick="appendNumber('4')">4</button>
+        <button onclick="appendNumber('5')">5</button>
+        <button onclick="appendNumber('6')">6</button>
+        <button class="green" onclick="chooseOperator('-')">−</button>
+
+        <button onclick="appendNumber('1')">1</button>
+        <button onclick="appendNumber('2')">2</button>
+        <button onclick="appendNumber('3')">3</button>
+        <button class="green" onclick="chooseOperator('+')">+</button>
+
+        <button class="zero" onclick="appendNumber('0')">0</button>
+        <button onclick="appendDecimal()">.</button>
+        <button class="equal" onclick="calculate()">=</button>
+
+    </div>
+
+    <div class="footer">
+        <div class="credit">
+            CREATED BY : MAULI SYAHFIRA
+        </div>
+        <div class="love">
+            made with love & little happiness ♡
+        </div>
+    </div>
+
+</div>
+</div>
+
+<script>
+let current = '0';
+let previous = '';
+let operator = null;
+let shouldReset = false;
+
+const currentDisplay = document.getElementById('current');
+const previousDisplay = document.getElementById('previous');
+
+function updateDisplay() {
+    currentDisplay.textContent = current;
+    previousDisplay.textContent = previous;
+}
+
+function appendNumber(number) {
+    if (current === 'Error') clearAll();
+
+    if (shouldReset) {
+        current = number;
+        shouldReset = false;
+    } else {
+        if (current === '0') {
+            current = number;
+        } else if (current.replace('-', '').length < 15) {
+            current += number;
+        }
+    }
+
+    updateDisplay();
+}
+
+function appendDecimal() {
+    if (current === 'Error') clearAll();
+
+    if (shouldReset) {
+        current = '0';
+        shouldReset = false;
+    }
+
+    if (!current.includes('.')) {
+        current += '.';
+    }
+
+    updateDisplay();
+}
+
+function chooseOperator(op) {
+    if (current === 'Error') return;
+
+    if (operator && !shouldReset) {
+        calculate();
+    }
+
+    previous = current;
+    operator = op;
+    shouldReset = true;
+    updateDisplay();
+}
+
+function calculate() {
+    if (!operator || previous === '') return;
+
+    const a = Number(previous);
+    const b = Number(current);
+    let result;
+
+    switch(operator) {
+        case '+':
+            result = a + b;
+            break;
+        case '-':
+            result = a - b;
+            break;
+        case '*':
+            result = a * b;
+            break;
+        case '/':
+            if (b === 0) {
+                current = 'Error';
+                previous = 'Cannot divide by zero';
+                operator = null;
+                shouldReset = true;
+                updateDisplay();
+                return;
+            }
+            result = a / b;
+            break;
+    }
+
+    if (!Number.isFinite(result)) {
+        current = 'Error';
+    } else {
+        current = String(Number(result.toPrecision(12)));
+    }
+
+    previous = '';
+    operator = null;
+    shouldReset = true;
+    updateDisplay();
+}
+
+function clearAll() {
+    current = '0';
+    previous = '';
+    operator = null;
+    shouldReset = false;
+    updateDisplay();
+}
+
+function deleteLast() {
+    if (current === 'Error' || shouldReset) {
+        current = '0';
+        shouldReset = false;
+    } else {
+        current = current.length > 1
+            ? current.slice(0,-1)
+            : '0';
+
+        if (current === '-') current = '0';
+    }
+
+    updateDisplay();
+}
+
+function percent() {
+    if (current === 'Error') return;
+
+    current = String(Number(current) / 100);
+    shouldReset = false;
+    updateDisplay();
+}
+
+// KEYBOARD SUPPORT
+document.addEventListener('keydown', function(e) {
+    if (e.key >= '0' && e.key <= '9') {
+        appendNumber(e.key);
+    }
+
+    if (e.key === '.') appendDecimal();
+
+    if (['+','-','*','/'].includes(e.key)) {
+        chooseOperator(e.key);
+    }
+
+    if (e.key === 'Enter' || e.key === '=') {
+        e.preventDefault();
+        calculate();
+    }
+
+    if (e.key === 'Backspace') deleteLast();
+    if (e.key === 'Escape') clearAll();
+    if (e.key === '%') percent();
+});
+
+// LIVE LOVE ANIMATION
+const loveMessages = [
+    'Live Love Laugh ♡',
+    'Bloom with Love 🌷',
+    'Stay Lovely ✨',
+    'Choose Happiness ♡',
+    'Little Things Matter 🌿'
+];
+
+let loveIndex = 0;
+
+setInterval(() => {
+    loveIndex = (loveIndex + 1) % loveMessages.length;
+
+    const text = document.getElementById('loveText');
+
+    text.style.opacity = 0;
+
+    setTimeout(() => {
+        text.textContent = loveMessages[loveIndex];
+        text.style.opacity = 1;
+    }, 400);
+}, 2500);
+
+// FLOATING HEARTS
+function createHeart() {
+    const heart = document.createElement('div');
+
+    heart.className = 'floating';
+    heart.innerHTML = ['♡','♥','✿','✨'][Math.floor(Math.random()*4)];
+
+    heart.style.left = Math.random()*100 + 'vw';
+    heart.style.fontSize = (12 + Math.random()*15) + 'px';
+    heart.style.color = Math.random() > .5 ? '#e9a9c1' : '#9bb99b';
+    heart.style.animationDuration = (6 + Math.random()*5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 11000);
+}
+
+setInterval(createHeart, 700);
+
+updateDisplay();
+</script>
+
+</body>
+</html>
